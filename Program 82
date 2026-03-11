@@ -1,0 +1,57 @@
+# Doubly Linked List Node
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.prev = None
+        self.next = None
+
+# Doubly Linked List
+class DoublyLinkedList:
+    def __init__(self):
+        self.head = None
+
+    # Insert song at end
+    def insert(self, data):
+        new_node = Node(data)
+
+        if self.head is None:
+            self.head = new_node
+            return
+
+        temp = self.head
+        while temp.next:
+            temp = temp.next
+
+        temp.next = new_node
+        new_node.prev = temp
+
+    # Display forward
+    def display_forward(self):
+        temp = self.head
+        print("Playlist (Forward):")
+        while temp:
+            print(temp.data)
+            temp = temp.next
+
+    # Display backward
+    def display_backward(self):
+        temp = self.head
+        while temp.next:
+            temp = temp.next
+
+        print("Playlist (Backward):")
+        while temp:
+            print(temp.data)
+            temp = temp.prev
+
+
+# Real-time Example
+playlist = DoublyLinkedList()
+
+playlist.insert("Song 1")
+playlist.insert("Song 2")
+playlist.insert("Song 3")
+playlist.insert("Song 4")
+
+playlist.display_forward()
+playlist.display_backward()
